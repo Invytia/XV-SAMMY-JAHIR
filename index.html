@@ -291,13 +291,28 @@ const music=$('bg-music'), icPlay=$('ic-play'), icPause=$('ic-pause');
 let playing=false;
 
 function showEnd(){ vEnd.classList.add('show'); $('skip-btn').style.display='none'; }
+let started=false;
+function playVideo(){
+  const p=vid.play();
+  if(p&&p.catch) p.catch(()=>{
+    // Si el navegador bloquea el audio, reintenta sin sonido
+    vid.muted=true;
+    vid.play().catch(()=>{ console.warn('No se pudo reproducir entrada.mp4'); showEnd(); });
+  });
+}
 entry.addEventListener('click',()=>{
+  if(started) return; started=true;
   vLayer.classList.add('show');
   entry.classList.add('hide');
-  vid.play().catch(showEnd);
+  vid.currentTime=0;
+  playVideo();
 });
 vid.addEventListener('ended',showEnd);
-vid.addEventListener('error',showEnd);
+vid.addEventListener('error',()=>{
+  console.warn('Error en entrada.mp4:',vid.error&&vid.error.code,'(4 = ruta incorrecta o códec no compatible)');
+  showEnd();
+});
+
 $('skip-btn').addEventListener('click',()=>{ vid.pause(); showEnd(); });
 
 vEnd.addEventListener('click',()=>{
