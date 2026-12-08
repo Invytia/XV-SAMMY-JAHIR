@@ -33,10 +33,11 @@ img{max-width:100%;display:block}
 #entry::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.45))}
 #entry.hide{opacity:0;visibility:hidden;pointer-events:none}
 /* Caja centrada con margen seguro a los lados; el texto se ajusta por JS a este ancho */
-.ent-box{position:relative;z-index:2;width:min(76vw,380px);margin:0 auto;display:flex;flex-direction:column;gap:.05em;align-items:center;
+.ent-box{position:relative;z-index:2;width:min(76vw,380px);margin:0 auto;display:flex;flex-direction:column;gap:.05em;align-items:stretch;
   visibility:hidden;animation:floaty 5s ease-in-out infinite}
 .ent-box.ready{visibility:visible}
-.ent-line{display:block;white-space:nowrap;font-size:60px;text-align:center;max-width:100%}
+.ent-line{display:block;width:100%;white-space:nowrap;font-size:60px;text-align:center;overflow:visible}
+.ent-line i{display:inline-block;font-style:normal;white-space:nowrap}
 .ent-hint{position:absolute;z-index:2;bottom:calc(8vh + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--cream);animation:pulse 2.4s infinite}
 @keyframes floaty{50%{transform:translateY(-6px)}}
 @keyframes pulse{50%{opacity:.35}}
@@ -138,10 +139,10 @@ textarea.inp{min-height:100px;resize:vertical}
 <!-- ENTRADA -->
 <div id="entry">
   <div class="ent-box sticker" id="ent-box">
-    <span class="ent-line">DeBES</span>
-    <span class="ent-line">VeNIR</span>
-    <span class="ent-line">A MI</span>
-    <span class="ent-line">FieSTA</span>
+    <span class="ent-line"><i>DeBES</i></span>
+    <span class="ent-line"><i>VeNIR</i></span>
+    <span class="ent-line"><i>A MI</i></span>
+    <span class="ent-line"><i>FieSTA</i></span>
   </div>
   <div class="ent-hint">Toca para comenzar</div>
 </div>
@@ -285,17 +286,15 @@ function fitEntry(){
   const maxW = box.clientWidth;
   if(!maxW) return;
   document.querySelectorAll('.ent-line').forEach(l=>{
-    l.style.display='inline-block';
+    const t = l.firstElementChild;           // <i> con el texto: su ancho es el del texto real
     l.style.fontSize='100px';
-    const lw = l.getBoundingClientRect().width;
-    if(lw>0){
-      let size = 100*maxW/lw;
+    const tw = t.getBoundingClientRect().width;
+    if(tw>0){
+      let size = 100*maxW/tw;
       l.style.fontSize = size+'px';
-      // segunda pasada de seguridad
-      const lw2 = l.getBoundingClientRect().width;
-      if(lw2>maxW) l.style.fontSize = (size*maxW/lw2*0.98)+'px';
+      const tw2 = t.getBoundingClientRect().width;   // segunda pasada de seguridad
+      if(tw2>maxW) l.style.fontSize = (size*maxW/tw2)+'px';
     }
-    l.style.display='block';
   });
   box.classList.add('ready');
 }
