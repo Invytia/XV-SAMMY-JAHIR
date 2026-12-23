@@ -77,9 +77,13 @@ section:last-child{border-bottom:0}
 .name{font-size:21px;font-weight:700;line-height:1.3;margin:2px 0}
 .amp{font-weight:900;color:var(--sun);font-size:22px;margin:6px 0}
 .text{font-size:16px;line-height:1.65;color:var(--muted);max-width:340px;margin:14px auto 0;font-weight:400}
-.foto{margin:28px auto 0;border-radius:16px;overflow:hidden;border:5px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-1.2deg);background:rgba(255,255,255,.1)}
+
+/* Fotos: se muestran completas, sean verticales u horizontales.
+   El marco se adapta a la forma de cada imagen y nunca la recorta. */
+.foto{width:fit-content;max-width:100%;margin:28px auto 0;border-radius:16px;overflow:hidden;border:5px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-1.2deg);background:rgba(255,255,255,.1)}
 .foto.alt{transform:rotate(1.2deg)}
-.foto img{width:100%;height:auto}
+.foto img{width:auto;height:auto;max-width:100%;max-height:75vh;max-height:75svh;margin:0 auto}
+
 .sep{width:56px;height:4px;border-radius:4px;background:var(--sun);margin:34px auto}
 
 .btn{display:inline-block;margin-top:24px;background:var(--hibiscus);color:#fff;border:2px solid #fff;border-radius:40px;padding:15px 30px;font:700 14px 'Rubik',sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .25s}
@@ -215,6 +219,7 @@ textarea.inp{min-height:100px;resize:vertical}
       <div><b>8:00 pm</b><span>Cena</span></div>
       <div><b>9:00 pm</b><span>Comienza la diversión</span></div>
     </div>
+    <div class="foto alt rv"><img src="assets/7.jpg" alt="Itinerario" onerror="this.parentNode.style.display='none'"></div>
   </section>
 
   <section>
@@ -229,6 +234,7 @@ textarea.inp{min-height:100px;resize:vertical}
     <p class="kicker rv">Mesa de regalos</p>
     <h2 class="sticker mid rv">Lluvia de sobres</h2>
     <p class="text rv">Tu presencia es el mejor regalo. Si deseas tener un detalle conmigo, habrá un buzón en la recepción.</p>
+    <div class="foto rv"><img src="assets/8.jpg" alt="Regalos" onerror="this.parentNode.style.display='none'"></div>
   </section>
 
   <section>
